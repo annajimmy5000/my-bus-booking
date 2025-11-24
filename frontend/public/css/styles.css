@@ -1,0 +1,17 @@
+/* Homepage background */
+body.home {
+  background-image: url('/images/bus-bg.jpg'); /* your homepage image */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* Other pages background */
+body.other {
+  background-image: url('/images/bg.jpg'); /* replace with your other pages image */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}

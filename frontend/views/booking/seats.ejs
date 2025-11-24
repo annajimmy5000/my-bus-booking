@@ -1,0 +1,80 @@
+<h2 style="color:white; text-align:center; margin-bottom:20px;">
+  Select Seats for Bus <%= bus.busName %> (ID: <%= busId %>)
+</h2>
+
+<form action="/booking/<%= busId %>" method="POST" class="text-center" 
+      style="max-width:600px; width:90%; margin:auto; padding:40px; 
+             background:rgba(255,255,255,0.1); border-radius:12px; 
+             box-shadow:0 6px 15px rgba(0,0,0,0.4);">
+  <div class="seat-layout">
+    <% for (let i = 1; i <= bus.totalSeats; i++) { %>
+      <label class="seat">
+        <input
+          type="radio"
+          name="seatNumber"
+          value="<%= i %>"
+          <%= bookedSeatNumbers.includes(i) ? "disabled" : "" %>
+          required
+        />
+        <span class="<%= bookedSeatNumbers.includes(i) ? 'booked' : 'available' %>">
+          Seat <%= i %>
+        </span>
+      </label>
+    <% } %>
+  </div>
+  <button type="submit" class="btn btn-primary w-100" 
+          style="padding:12px; font-size:16px; margin-top:20px; background:#d32f2f; border:none;">
+    Confirm Booking
+  </button>
+</form>
+
+<style>
+  .seat-layout {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .seat {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  .available {
+    background: #28a745;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-weight:500;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .available:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  }
+
+  .booked {
+    background: #dc3545;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 8px;
+    opacity: 0.6;
+    font-weight:500;
+  }
+
+  input[type="radio"] {
+    display: none;
+  }
+
+  /* Selected seat effect */
+  input[type="radio"]:checked + span {
+    background: #efdfaf; /* highlight selected seat in yellow */
+    color: #000;
+    transform: scale(1.1);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+  }
+</style>

@@ -1,0 +1,41 @@
+<h2 style="color:white; text-align:center; margin-bottom:20px;">Available Buses</h2>
+
+<% if (buses.length === 0) { %>
+  <p style="text-align:center; color:#d32f2f; font-weight:500; font-size:16px;">
+    ❌ No buses found for your search. Please try another route.
+  </p>
+<% } else { %>
+  <div style="overflow-x:auto; max-width:90%; margin:auto; padding:20px; background:rgba(255,255,255,0.1); border-radius:12px; box-shadow:0 6px 15px rgba(0,0,0,0.4);">
+    <table style="width:100%; border-collapse:collapse; background:rgba(255,255,255,0.9); border-radius:8px; overflow:hidden;">
+      <thead style="background:#d32f2f; color:white;">
+        <tr>
+          <th>Bus Name</th>
+          <th>Source → Destination</th>
+          <th>Departure</th>
+          <th>Arrival</th>
+          <th>Seats</th>
+          <th>Fare</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% buses.forEach(bus => { %>
+          <tr style="text-align:center;">
+            <td><%= bus.busName %> <small>(<%= bus.busType %>)</small></td>
+            <td><%= bus.source %> → <%= bus.destination %></td>
+            <td><%= new Date(bus.departureTime).toLocaleString() %></td>
+            <td><%= new Date(bus.arrivalTime).toLocaleString() %></td>
+            <td><%= bus.totalSeats %></td>
+            <td>₹<%= bus.fare %></td>
+            <td>
+              <a href="/booking/<%= bus.id %>" style="border:2px solid #d32f2f; color:#d32f2f; padding:6px 12px; border-radius:6px; text-decoration:none;">
+                Book Now
+              </a>
+
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } %>

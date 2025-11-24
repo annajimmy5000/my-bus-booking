@@ -1,0 +1,29 @@
+<div style="max-width:600px; width:90%; margin:50px auto; padding:40px; 
+            background:rgba(0,0,0,0.5); border-radius:12px; 
+            box-shadow:0 6px 15px rgba(0,0,0,0.4); text-align:center;">
+
+  <h2 style="color:#f8f9fa; margin-bottom:25px;">Cancel Ticket</h2>
+
+  <% if (typeof message !== "undefined" && message) { %>
+    <div style="color:#ffc107; margin-bottom:25px; font-size:16px;"><%= message %></div>
+  <% } %>
+
+  <div style="width:100%; margin:0 auto;">
+    <form action="/cancel" method="POST" style="display:flex; flex-direction:column; gap:20px;">
+      <input
+        type="text"
+        id="bookingId"
+        name="bookingId"
+        placeholder="Enter your booking ID"
+        required
+        style="padding:4px; width:100%; border-radius:8px; border:1px solid #ccc; font-size:17px;"
+      />
+
+      <button type="submit" 
+              style="width:100%; padding:14px; border-radius:8px; border:2px solid #d32f2f; 
+                     background-color: transparent; color:#d32f2f; font-size:17px; cursor:pointer;">
+        Cancel Booking
+      </button>
+    </form>
+  </div>
+</div>
